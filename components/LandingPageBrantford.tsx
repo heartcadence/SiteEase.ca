@@ -21,7 +21,8 @@ export const LandingPageBrantford: React.FC = () => {
     const payload = {
       google_key: "SiteEase2026",
       user_column_data: [
-        { column_id: "FULL_NAME", string_value: formData.get('name') },
+        { column_id: "FIRST_NAME", string_value: formData.get('firstName') },
+        { column_id: "LAST_NAME", string_value: formData.get('lastName') },
         { column_id: "PHONE_NUMBER", string_value: formData.get('phone') },
         { column_id: "EMAIL", string_value: formData.get('email') },
         { column_id: "COMPANY_NAME", string_value: formData.get('business') }
@@ -30,7 +31,7 @@ export const LandingPageBrantford: React.FC = () => {
 
     try {
       // Use text/plain to avoid CORS preflight issues with Google Apps Script
-      await fetch("https://script.google.com/macros/s/AKfycbwEL4rWHanpxrrvsSvQ07pz2e-cbWqLYhyfPWQxdZWG-4CI_rZzMNso1Q0P98y7AoyQmA/exec", {
+      await fetch("https://script.google.com/macros/s/AKfycbyLc39SAjZeBEz2k3zhH45hWYm-JZcscu-pQq0PrmTJWdkkF4Ko-3MTUMtJUeki8_RT/exec", {
         method: "POST",
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
@@ -133,16 +134,29 @@ export const LandingPageBrantford: React.FC = () => {
 
                 <form onSubmit={handleFormSubmit} className="space-y-4">
                   {/* Field 1: Name */}
-                  <div>
-                    <label htmlFor="name" className="sr-only">Full Name</label>
-                    <input
-                      id="name"
-                      name="name"
-                      required
-                      type="text"
-                      className="w-full h-12 px-4 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-medium"
-                      placeholder="Full Name"
-                    />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="firstName" className="sr-only">First Name</label>
+                      <input
+                        id="firstName"
+                        name="firstName"
+                        required
+                        type="text"
+                        className="w-full h-12 px-4 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-medium"
+                        placeholder="First Name"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="lastName" className="sr-only">Last Name</label>
+                      <input
+                        id="lastName"
+                        name="lastName"
+                        required
+                        type="text"
+                        className="w-full h-12 px-4 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-medium"
+                        placeholder="Last Name"
+                      />
+                    </div>
                   </div>
 
                   {/* Field 2: Phone (Moved Up) */}

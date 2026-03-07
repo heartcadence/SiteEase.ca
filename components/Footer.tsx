@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
     const data = Object.fromEntries(formData.entries());
 
     try {
-      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxdmPMg8DwlU85AShuMMPtxHflLem7gHJm0iJdvArnkkXEJsnii0l0FujM1XbVeON_S/exec';
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyLc39SAjZeBEz2k3zhH45hWYm-JZcscu-pQq0PrmTJWdkkF4Ko-3MTUMtJUeki8_RT/exec';
 
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
@@ -63,6 +63,10 @@ export const Footer: React.FC = () => {
                 <a href="mailto:support@siteease.ca" className="hover:text-blue-400 transition-colors">support@siteease.ca</a>
               </p>
               <p>
+                <span className="font-semibold text-white block mb-1">Phone:</span>
+                <a href="tel:5195771449" className="hover:text-blue-400 transition-colors">(519) 577-1449</a>
+              </p>
+              <p>
                 <span className="font-semibold text-white block mb-1">Hours:</span>
                 Mon-Fri, 9am - 5pm EST
               </p>
@@ -72,19 +76,35 @@ export const Footer: React.FC = () => {
           <div className="bg-slate-900">
             {!isSubmitted ? (
               <form className="space-y-6" onSubmit={handleSubmit}>
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
-                    Full Name <span className="text-red-400" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    disabled={isSubmitting}
-                    className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    placeholder="Jane Doe"
-                  />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="firstName" className="block text-sm font-medium text-slate-300 mb-2">
+                      First Name <span className="text-red-400" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      required
+                      disabled={isSubmitting}
+                      className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      placeholder="Jane"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lastName" className="block text-sm font-medium text-slate-300 mb-2">
+                      Last Name <span className="text-red-400" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      required
+                      disabled={isSubmitting}
+                      className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      placeholder="Doe"
+                    />
+                  </div>
                 </div>
 
                 <div>
