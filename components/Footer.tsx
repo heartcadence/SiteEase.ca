@@ -10,6 +10,7 @@ export const Footer: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [phone, setPhone] = useState('');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -17,7 +18,10 @@ export const Footer: React.FC = () => {
     setError(null);
 
     const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
+    const data = {
+      ...Object.fromEntries(formData.entries()),
+      phone: phone, // Explicitly include the phone variable from state
+    };
 
     try {
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyLc39SAjZeBEz2k3zhH45hWYm-JZcscu-pQq0PrmTJWdkkF4Ko-3MTUMtJUeki8_RT/exec';
@@ -133,6 +137,23 @@ export const Footer: React.FC = () => {
                     disabled={isSubmitting}
                     className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     placeholder="jane@company.com"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-slate-300 mb-2">
+                    Phone Number <span className="text-red-400" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    disabled={isSubmitting}
+                    className="w-full rounded-lg bg-slate-800 border border-slate-700 px-4 py-3 text-white placeholder-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    placeholder="(519) 577-1449"
                   />
                 </div>
 
