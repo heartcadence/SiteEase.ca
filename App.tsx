@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState, Suspense } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 // Lazy load ALL components (including Hero) to keep the initial bundle lean
 const Hero = React.lazy(() => import('./components/Hero').then(m => ({ default: m.Hero })));
@@ -79,17 +80,21 @@ function App() {
 
   if (currentPage === 'offer') {
     return (
-      <Suspense fallback={<PageLoader />}>
-        <LandingPageBrantford />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <LandingPageBrantford />
+        </Suspense>
+      </ErrorBoundary>
     );
   }
 
   if (currentPage === 'thank-you') {
     return (
-      <Suspense fallback={<PageLoader />}>
-        <ThankYou />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <ThankYou />
+        </Suspense>
+      </ErrorBoundary>
     );
   }
 
@@ -103,31 +108,45 @@ function App() {
         Skip to main content
       </a>
 
-      <Suspense fallback={<div className="h-20 bg-[#020617]" />}>
-        <Header />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<div className="h-20 bg-[#020617]" />}>
+          <Header />
+        </Suspense>
+      </ErrorBoundary>
 
       <main id="main-content" className="flex-grow">
-        <Suspense fallback={<PageLoader />}>
-          <Hero />
-        </Suspense>
-        <Suspense fallback={<PageLoader />}>
-          <Services />
-        </Suspense>
-        <Suspense fallback={<PageLoader />}>
-          <Process />
-        </Suspense>
-        <Suspense fallback={<PageLoader />}>
-          <Pricing />
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Hero />
+          </Suspense>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Services />
+          </Suspense>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Process />
+          </Suspense>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Pricing />
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
-      <Suspense fallback={<div className="h-16 bg-slate-900" />}>
-        <Footer />
-      </Suspense>
-      <Suspense fallback={null}>
-        <CookieConsent />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<div className="h-16 bg-slate-900" />}>
+          <Footer />
+        </Suspense>
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <Suspense fallback={null}>
+          <CookieConsent />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }
