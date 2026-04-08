@@ -3,18 +3,18 @@ import { Check, Info } from 'lucide-react';
 import { Button } from './Button';
 
 const GROWTH_FEATURES = [
-  'Secure cloud hosting',
-  'Domain management',
-  'Daily backups',
-  '30 mins of content updates/mo',
-  'Standard email support',
+  'Zero down website — you own your site from day one',
+  'Secure cloud hosting on Canadian servers',
+  'Daily backups and 24/7 security monitoring',
+  'Domain management and renewals handled',
+  '30 mins of monthly updates on your schedule',
 ];
 
 const ACCELERATE_FEATURES = [
-  'Lead generation & outreach',
-  'Social media management',
-  'AI automations (voice, email, chat)',
-  'On-demand custom support',
+  'Bring in new customers every month — we run your lead generation',
+  'Social media content strategy and posting',
+  'AI agents that handle your sales calls and follow-ups',
+  'On-demand custom support — whatever you need',
 ];
 
 export const Pricing: React.FC = () => {
@@ -34,10 +34,10 @@ export const Pricing: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 id="pricing-heading" className="text-3xl font-bold text-slate-900 sm:text-4xl mb-4">
-            Simple pricing. Real results.
+            Simple pricing. Real growth.
           </h2>
           <p className="text-lg text-slate-600">
-            Everything you need to get online and grow—with no setup fees and no surprises.
+            Pick the plan that fits where you are. Stack them both and get everything. No setup fees. No surprises.
           </p>
         </div>
 
@@ -55,7 +55,7 @@ export const Pricing: React.FC = () => {
             <ul className="space-y-4 mb-8 flex-1">
               {GROWTH_FEATURES.map((feature) => (
                 <li key={feature} className="flex items-start">
-                  <Check className="h-5 w-5 text-slate-400 shrink-0 mr-3" />
+                  <Check className="h-5 w-5 text-slate-400 shrink-0 mr-3 mt-0.5" />
                   <span className="text-sm text-slate-600">{feature}</span>
                 </li>
               ))}
@@ -87,7 +87,7 @@ export const Pricing: React.FC = () => {
             <ul className="space-y-4 mb-8 flex-1">
               {ACCELERATE_FEATURES.map((feature) => (
                 <li key={feature} className="flex items-start">
-                  <Check className="h-5 w-5 text-blue-600 shrink-0 mr-3" />
+                  <Check className="h-5 w-5 text-blue-600 shrink-0 mr-3 mt-0.5" />
                   <span className="text-sm text-slate-600 font-medium">{feature}</span>
                 </li>
               ))}
@@ -108,6 +108,10 @@ export const Pricing: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <p className="text-center text-sm text-slate-500 mt-12 max-w-xl mx-auto">
+          Stack both plans and get a full-service growth partner. Everything you need to grow your business is here.
+        </p>
       </div>
     </section>
   );
