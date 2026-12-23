@@ -14,10 +14,6 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       react()
     ],
-    define: {
-      // Removed duplicate API_KEY alias — only GEMINI_API_KEY is referenced in the codebase
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
